@@ -19,4 +19,297 @@
     .eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0 0 13px}
     h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(31px,4vw,49px);line-height:1.08;letter-spacing:-.045em;margin:0}
     .sub{color:var(--muted);font-size:15px;margin:15px 0 0;line-height:1.6}
-    .sim{margin-top:35px;background:linear-gradient(155deg,#20262e,#181d25);border:1px solid #3b43
+    .sim{margin-top:35px;background:linear-gradient(155deg,#20262e,#181d25);border:1px solid #3b434c;border-radius:24px;overflow:hidden;box-shadow:0 22px 65px #0005}
+    .sim-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 27px;border-bottom:1px solid var(--line)}
+    .sim-top strong{font-family:"Space Grotesk",sans-serif;font-size:15px}
+    .live{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    .stage{position:relative;padding:20px 24px 4px}
+    canvas{display:block;width:100%;height:320px}
+    .stage-bottom{display:flex;justify-content:space-between;padding:0 41px 25px;color:#aab7c1;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .legend{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:0 20px 25px;color:#c3cbd2;font-size:13px}
+    .legend span{display:flex;align-items:center;gap:9px}
+    .legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+    .legend .belly{background:var(--accent);box-shadow:0 0 12px #e7bb7380}
+    .legend .node{background:var(--cyan)}
+    .controls{padding:28px;border-top:1px solid var(--line);background:#181d24}
+    .mode-title,.control-head label{font-weight:700;font-size:15px}
+    .mode-title{display:block;margin-bottom:12px}
+    .mode-options{display:flex;gap:10px;margin-bottom:27px}
+    .mode{flex:1;min-height:48px;border:1px solid #4a535d;background:#282f38;color:var(--text);border-radius:12px;padding:10px 14px;text-align:center;font-weight:700}
+    .mode:hover,.mode[aria-pressed="true"]{border-color:var(--accent);background:#3c352e}
+    .mode[aria-pressed="true"]{color:#f5d29a}
+    .control-block+.control-block{margin-top:25px}
+    .control-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}
+    .hint{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:5px}
+    .harmonic{font-family:"Space Grotesk",sans-serif;color:var(--accent);font-size:15px;font-weight:700;white-space:nowrap}
+    .slider-row{display:flex;align-items:center;gap:17px}
+    .step,.action{border:1px solid #4a535d;background:#282f38;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,transform .2s}
+    .step:hover,.action:hover{background:#36414b}
+    .step:active,.action:active{transform:scale(.96)}
+    .step{flex:none;width:42px;height:42px;border-radius:12px}
+    .step:disabled{opacity:.4;cursor:not-allowed}
+    .step svg,.action svg{width:18px;height:18px}
+    input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:7px;border-radius:10px;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--progress),#454d57 var(--progress),#454d57 100%);cursor:pointer}
+    input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border:5px solid var(--accent);background:#fff8e9;border-radius:50%;box-shadow:0 0 0 5px #e7bb7322}
+    input[type=range]::-moz-range-thumb{width:14px;height:14px;border:5px solid var(--accent);background:#fff8e9;border-radius:50%}
+    .range-ends{display:flex;justify-content:space-between;margin:10px 59px 0;color:#89939e;font-size:11px}
+    .resonance{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin-top:27px;border:1px solid #3d4851;border-radius:14px;background:#202830}
+    .resonance strong{display:block;font-size:14px;color:var(--cyan)}
+    .resonance p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+    .bottom{display:flex;align-items:stretch;gap:18px;margin-top:22px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;flex:1;background:#3a424c;border:1px solid #3a424c;border-radius:16px;overflow:hidden}
+    .stat{padding:18px 19px;background:#20262e}
+    .stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+    .stat strong{font-family:"Space Grotesk",sans-serif;font-size:22px;white-space:nowrap}
+    .stat strong em{font-family:"DM Sans",sans-serif;font-style:normal;font-size:12px;color:var(--muted);font-weight:500}
+    .actions{display:flex;gap:10px}
+    .action{border-radius:14px;padding:0 19px;min-height:48px;font-size:13px;font-weight:700;white-space:nowrap}
+    .action.primary{background:var(--accent);border-color:var(--accent);color:#202025}
+    .action.primary:hover{background:#f3cb8b}
+    .note{margin:20px 2px 0;color:var(--muted);font-size:12px;line-height:1.6}
+    @media(max-width:850px){.bottom{flex-direction:column}.actions{height:48px}.action{flex:1}.stat strong{font-size:19px}}
+    @media(max-width:580px){main{padding:30px 15px}.sim{margin-top:26px}.sim-top{padding:17px}.stage{padding:8px 8px 0}canvas{height:250px}.stage-bottom{padding:0 18px 20px}.controls{padding:20px 16px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:15px}.legend{gap:16px;font-size:12px}.mode-options{flex-direction:column}.resonance{align-items:stretch;flex-direction:column}.resonance .action{width:100%}}
+    /* Fit the complete experiment into a desktop viewport. */
+    @media(min-width:851px){
+      body{height:100dvh;overflow:hidden}
+      main{max-width:1440px;height:100dvh;min-height:0;padding:clamp(12px,2vh,22px) clamp(18px,2.5vw,36px);display:flex;flex-direction:column}
+      header{flex:none}
+      .eyebrow{margin-bottom:5px;font-size:10px}
+      h1{font-size:clamp(25px,3vw,36px)}
+      .sub{margin-top:5px;font-size:12px;line-height:1.35}
+      .sim{flex:1;min-height:0;margin-top:clamp(10px,1.7vh,18px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(370px,1fr);grid-template-rows:auto minmax(0,1fr) auto;border-radius:18px}
+      .sim-top{grid-column:1/-1;padding:10px 18px}
+      .stage{grid-column:1;grid-row:2;min-height:0;display:flex;flex-direction:column;padding:8px 12px 0}
+      canvas{flex:1;min-height:0;height:100%;width:100%}
+      .stage-bottom{flex:none;padding:0 28px 8px}
+      .legend{grid-column:1;grid-row:3;padding:4px 10px 14px;gap:15px;font-size:11px}
+      .controls{grid-column:2;grid-row:2/4;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(10px,1.7vh,18px);border-top:0;border-left:1px solid var(--line)}
+      .mode-title,.control-head label{font-size:13px}
+      .mode-title{margin-bottom:5px}
+      .mode-options{gap:7px;margin-bottom:8px}
+      .mode{min-height:35px;padding:5px 8px;font-size:11px}
+      .control-block+.control-block{margin-top:8px}
+      .control-head{margin-bottom:5px}
+      .hint{font-size:10px;margin-top:1px}
+      .harmonic{font-size:12px}
+      .slider-row{gap:9px}
+      .step{width:32px;height:32px;border-radius:8px}
+      .range-ends{margin:3px 42px 0;font-size:10px}
+      .resonance{margin-top:8px;padding:8px 10px;gap:8px}
+      .resonance strong{font-size:12px}
+      .resonance p{margin-top:2px;font-size:10px;line-height:1.25}
+      .resonance .action{min-height:34px;padding:5px 8px;font-size:10px;white-space:normal;text-align:center}
+      .bottom{flex-direction:column;gap:7px;margin-top:8px}
+      .stats{grid-template-columns:repeat(4,minmax(0,1fr));flex:none}
+      .stat{padding:8px 6px}
+      .stat small{font-size:9px;margin-bottom:2px}
+      .stat strong{font-size:clamp(14px,1.5vw,19px)}
+      .stat strong em{font-size:10px}
+      .actions{height:34px;gap:7px}
+      .action{min-height:34px;flex:1;padding:5px 8px;font-size:11px;border-radius:9px}
+      .note{margin:8px 0 0;font-size:10px;line-height:1.35}
+    }
+    @media(min-width:851px) and (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:5px 8px}.stat strong{font-size:15px}.resonance{flex-direction:column;align-items:stretch}.resonance .action{width:100%}}
+    @media(min-width:851px) and (max-height:650px){main{padding-top:8px;padding-bottom:8px}.sim{margin-top:7px}.sim-top{padding:6px 14px}.controls{padding:7px 12px}.mode-options{margin-bottom:4px}.control-block+.control-block{margin-top:4px}.resonance{margin-top:4px;padding:5px 8px}.bottom{margin-top:4px}.note{margin-top:4px;font-size:9px}.legend{padding-bottom:6px}}
+  </style>
+ </head>
+ <body>
+  <main class="canva-container">
+   <header class="canva-header">
+    <p class="eyebrow canva-text">THÍ NGHIỆM VẬT LÍ TƯƠNG TÁC</p>
+    <h1 id="page-title" class="canva-text">Sóng dừng trên dây</h1>
+    <p class="sub canva-text">So sánh hai điều kiện biên, thay đổi tần số và chiều dài dây để tìm các trạng thái cộng hưởng.</p>
+   </header>
+   <section class="sim canva-panel" aria-labelledby="simulation-title">
+    <div class="sim-top">
+     <strong id="simulation-title" class="canva-text">Dạng sóng trên dây</strong> <span class="live canva-tag"><span class="live-dot" id="live-dot" style="opacity:.35"></span><span id="status-text">ĐÃ TẠM DỪNG</span></span>
+    </div>
+    <div class="stage">
+     <canvas id="string-canvas" role="img" aria-label="Mô phỏng sóng trên dây"></canvas>
+     <div class="stage-bottom canva-text">
+      <span>ĐẦU CỐ ĐỊNH</span><span id="right-end-label">ĐẦU CỐ ĐỊNH</span>
+     </div>
+    </div>
+    <div class="legend canva-list" aria-label="Chú giải">
+     <span><i class="belly"></i>Bụng sóng · dao động mạnh</span> <span><i class="node"></i>Nút sóng · đứng yên</span>
+    </div>
+    <div class="controls">
+     <span id="mode-title" class="mode-title canva-text">Điều kiện biên</span>
+     <div class="mode-options" role="group" aria-labelledby="mode-title">
+      <button id="fixed-fixed-button" class="mode canva-button" type="button" aria-pressed="true">Hai đầu cố định</button> <button id="fixed-free-button" class="mode canva-button" type="button" aria-pressed="false">Một đầu cố định, một đầu tự do</button>
+     </div>
+     <div class="control-block">
+      <div class="control-head">
+       <label for="frequency-slider">Tần số kích thích <span class="hint">Kéo thanh trượt hoặc dùng nút ± để điều chỉnh</span></label> <span id="harmonic-label" class="harmonic canva-text">BẬC 1</span>
+      </div>
+      <div class="slider-row">
+       <button id="decrease-button" class="step canva-button" type="button" aria-label="Giảm tần số 1 Hz"><i data-lucide="minus"></i></button> <input id="frequency-slider" class="canva-input" type="range" min="20" max="880" step="1" value="110"> <button id="increase-button" class="step canva-button" type="button" aria-label="Tăng tần số 1 Hz"><i data-lucide="plus"></i></button>
+      </div>
+      <div class="range-ends canva-text">
+       <span>20 Hz</span><span>880 Hz</span>
+      </div>
+     </div>
+     <div class="control-block">
+      <div class="control-head">
+       <label for="length-slider">Chiều dài dây <span class="hint">Tốc độ truyền sóng giữ cố định: 220 m/s</span></label> <span id="length-label" class="harmonic canva-text">1,00 m</span>
+      </div>
+      <div class="slider-row">
+       <button id="length-decrease-button" class="step canva-button" type="button" aria-label="Giảm chiều dài dây 0,01 m"><i data-lucide="minus"></i></button> <input id="length-slider" class="canva-input" type="range" min="0.50" max="2.00" step="0.01" value="1.00"> <button id="length-increase-button" class="step canva-button" type="button" aria-label="Tăng chiều dài dây 0,01 m"><i data-lucide="plus"></i></button>
+      </div>
+      <div class="range-ends canva-text">
+       <span>0,50 m</span><span>2,00 m</span>
+      </div>
+     </div>
+     <div class="resonance canva-panel" aria-live="polite">
+      <div>
+       <strong id="resonance-title">Cộng hưởng · 110 Hz</strong>
+       <p id="resonance-description">Tần số đang khớp với bậc dao động gần nhất.</p>
+      </div>
+      <button id="tune-button" class="action canva-button" type="button"><i data-lucide="crosshair"></i>Chỉnh đến cộng hưởng</button>
+     </div>
+     <div class="bottom">
+      <div class="stats canva-panel" aria-live="polite">
+       <div class="stat">
+        <small>TẦN SỐ</small><strong id="frequency-value">110 <em>Hz</em></strong>
+       </div>
+       <div class="stat">
+        <small>BƯỚC SÓNG</small><strong id="wavelength-value">2,00 <em>m</em></strong>
+       </div>
+       <div class="stat">
+        <small>BỤNG SÓNG*</small><strong id="antinodes-value">1</strong>
+       </div>
+       <div class="stat">
+        <small>NÚT SÓNG*</small><strong id="nodes-value">2</strong>
+       </div>
+      </div>
+      <div class="actions">
+       <button id="play-button" class="action primary canva-button" type="button"><i data-lucide="play"></i><span>Phát</span></button> <button id="reset-button" class="action canva-button" type="button"><i data-lucide="rotate-ccw"></i><span>Đặt lại</span></button>
+      </div>
+     </div>
+     <p class="note canva-text">* Số nút và bụng ứng với dạng cộng hưởng gần nhất. Khi chưa cộng hưởng, hình vẽ biểu diễn dạng dao động gần đúng với biên độ giảm; bước sóng tính theo λ = v/f.</p>
+    </div>
+   </section>
+  </main>
+  <script>
+    (() => {
+      const canvas=document.getElementById('string-canvas'),ctx=canvas.getContext('2d');
+      const frequencySlider=document.getElementById('frequency-slider');
+      const lengthSlider=document.getElementById('length-slider');
+      const play=document.getElementById('play-button');
+      const V=220;
+      let frequency=110,length=1,mode='fixed',playing=false,phase=0,lastTime=0,nearest=1,resonanceFrequency=110,strength=1;
+
+      const number=(n,d=2)=>n.toFixed(d).replace('.',',');
+      function modeFrequency(n){return mode==='fixed'?n*V/(2*length):(2*n-1)*V/(4*length)}
+      function update(){
+        frequency=Number(frequencySlider.value);
+        length=Number(lengthSlider.value);
+        frequencySlider.style.setProperty('--progress',(frequency-20)/860*100+'%');
+        lengthSlider.style.setProperty('--progress',(length-.5)/1.5*100+'%');
+        const maxMode=mode==='fixed'?Math.ceil(880*2*length/V)+1:Math.ceil((880*4*length/V+1)/2)+1;
+        nearest=1;
+        for(let n=2;n<=maxMode;n++){
+          if(Math.abs(modeFrequency(n)-frequency)<Math.abs(modeFrequency(nearest)-frequency))nearest=n;
+        }
+        resonanceFrequency=modeFrequency(nearest);
+        const difference=Math.abs(frequency-resonanceFrequency);
+        const bandwidth=Math.max(5,resonanceFrequency*.045);
+        strength=1/Math.sqrt(1+(difference/bandwidth)**2);
+        const resonant=difference<=.5;
+        document.getElementById('harmonic-label').textContent=mode==='fixed'?`BẬC ${nearest}`:`BẬC ${nearest} · HỌA ÂM ${2*nearest-1}`;
+        document.getElementById('length-label').textContent=`${number(length)} m`;
+        document.getElementById('frequency-value').innerHTML=`${frequency} <em>Hz</em>`;
+        document.getElementById('wavelength-value').innerHTML=`${number(V/frequency)} <em>m</em>`;
+        document.getElementById('antinodes-value').textContent=nearest;
+        document.getElementById('nodes-value').textContent=mode==='fixed'?nearest+1:nearest;
+        document.getElementById('resonance-title').textContent=`${resonant?'Đang cộng hưởng':'Cộng hưởng gần nhất'} · ${number(resonanceFrequency,1)} Hz`;
+        document.getElementById('resonance-description').textContent=resonant
+          ? 'Tần số kích thích khớp với dạng sóng dừng này.'
+          : `Lệch ${number(difference,1)} Hz. Điều chỉnh tần số để biên độ dao động lớn nhất.`;
+        document.getElementById('tune-button').disabled=resonant||resonanceFrequency<20||resonanceFrequency>880;
+        document.getElementById('decrease-button').disabled=frequency<=20;
+        document.getElementById('increase-button').disabled=frequency>=880;
+        document.getElementById('length-decrease-button').disabled=length<=.5;
+        document.getElementById('length-increase-button').disabled=length>=2;
+        document.getElementById('fixed-fixed-button').setAttribute('aria-pressed',mode==='fixed');
+        document.getElementById('fixed-free-button').setAttribute('aria-pressed',mode==='free');
+        document.getElementById('right-end-label').textContent=mode==='fixed'?'ĐẦU CỐ ĐỊNH':'ĐẦU TỰ DO';
+        canvas.setAttribute('aria-label',`${mode==='fixed'?'Dây hai đầu cố định':'Dây một đầu cố định, một đầu tự do'}, ${frequency} Hz, dài ${number(length)} mét. ${resonant?'Đang cộng hưởng':'Chưa cộng hưởng'}, dạng gần nhất có ${nearest} bụng sóng.`);
+        draw();
+      }
+      function resize(){
+        const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;
+        canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+        ctx.setTransform(d,0,0,d,0,0);draw();
+      }
+      function draw(){
+        const w=canvas.clientWidth,h=canvas.clientHeight;
+        if(!w||!h)return;
+        ctx.clearRect(0,0,w,h);
+        const left=35,right=w-35,span=right-left,mid=h/2,amp=Math.min(76,h*.27)*(.12+.88*strength);
+        const shape=t=>Math.sin((mode==='fixed'?nearest:nearest-.5)*Math.PI*t);
+        const curve=(t,factor)=>mid-amp*shape(t)*factor;
+        ctx.lineCap='round';
+        ctx.strokeStyle='#3a4850';ctx.lineWidth=1;ctx.setLineDash([4,7]);
+        ctx.beginPath();ctx.moveTo(left,mid);ctx.lineTo(right,mid);ctx.stroke();ctx.setLineDash([]);
+        for(const factor of [-1,1]){
+          ctx.beginPath();
+          for(let i=0;i<=350;i++){const t=i/350,x=left+span*t,y=curve(t,factor);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+          ctx.strokeStyle='rgba(231,187,115,.22)';ctx.lineWidth=1.5;ctx.stroke();
+        }
+        ctx.save();ctx.shadowColor='#e7bb73';ctx.shadowBlur=17;
+        ctx.beginPath();
+        for(let i=0;i<=500;i++){const t=i/500,x=left+span*t,y=curve(t,Math.cos(phase));i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+        ctx.strokeStyle='#eec68a';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+        const nodePositions=[],bellyPositions=[];
+        if(mode==='fixed'){
+          for(let i=0;i<=nearest;i++)nodePositions.push(i/nearest);
+          for(let i=0;i<nearest;i++)bellyPositions.push((i+.5)/nearest);
+        }else{
+          for(let i=0;i<nearest;i++)nodePositions.push(2*i/(2*nearest-1));
+          for(let i=0;i<nearest;i++)bellyPositions.push((2*i+1)/(2*nearest-1));
+        }
+        for(const t of bellyPositions){
+          const x=left+span*t;
+          ctx.beginPath();ctx.arc(x,curve(t,Math.cos(phase)),5.5,0,Math.PI*2);ctx.fillStyle='#f5d8a5';ctx.fill();
+        }
+        for(const t of nodePositions){
+          const x=left+span*t;
+          ctx.beginPath();ctx.arc(x,mid,5,0,Math.PI*2);ctx.fillStyle='#7bd7da';ctx.fill();
+          ctx.beginPath();ctx.arc(x,mid,9,0,Math.PI*2);ctx.strokeStyle='rgba(123,215,218,.25)';ctx.lineWidth=1;ctx.stroke();
+        }
+        ctx.fillStyle='#9a7850';ctx.fillRect(left-4,mid-17,8,34);
+        if(mode==='fixed'){ctx.fillRect(right-4,mid-17,8,34)}
+        else{
+          ctx.strokeStyle='#7bd7da';ctx.lineWidth=2;
+          ctx.beginPath();ctx.moveTo(right,mid-amp-16);ctx.lineTo(right,mid+amp+16);ctx.stroke();
+        }
+      }
+      function animate(time){
+        if(lastTime&&playing)phase+=Math.min((time-lastTime)/1000,.05)*(3.5+frequency/110*1.7);
+        lastTime=time;draw();requestAnimationFrame(animate);
+      }
+      function updatePlayback(){
+        play.innerHTML=playing?'<i data-lucide="pause"></i><span>Tạm dừng</span>':'<i data-lucide="play"></i><span>Phát</span>';
+        document.getElementById('status-text').textContent=playing?'ĐANG DAO ĐỘNG':'ĐÃ TẠM DỪNG';
+        document.getElementById('live-dot').style.opacity=playing?'1':'.35';
+        lucide.createIcons();
+      }
+      frequencySlider.addEventListener('input',update);
+      lengthSlider.addEventListener('input',update);
+      document.getElementById('decrease-button').addEventListener('click',()=>{frequencySlider.value=frequency-1;update()});
+      document.getElementById('increase-button').addEventListener('click',()=>{frequencySlider.value=frequency+1;update()});
+      document.getElementById('length-decrease-button').addEventListener('click',()=>{lengthSlider.value=(length-.01).toFixed(2);update()});
+      document.getElementById('length-increase-button').addEventListener('click',()=>{lengthSlider.value=(length+.01).toFixed(2);update()});
+      document.getElementById('fixed-fixed-button').addEventListener('click',()=>{mode='fixed';update()});
+      document.getElementById('fixed-free-button').addEventListener('click',()=>{mode='free';update()});
+      document.getElementById('tune-button').addEventListener('click',()=>{frequencySlider.value=Math.round(resonanceFrequency);update()});
+      play.addEventListener('click',()=>{playing=!playing;updatePlayback()});
+      document.getElementById('reset-button').addEventListener('click',()=>{mode='fixed';frequencySlider.value=110;lengthSlider.value=1;phase=0;playing=false;update();updatePlayback()});
+      window.addEventListener('resize',resize);
+      updatePlayback();update();resize();requestAnimationFrame(animate);
+    })();
+  </script>
+ </body>
+</html>
